@@ -1,20 +1,20 @@
-import {View, Text, TouchableOpacity, ViewStyle, Image} from 'react-native';
+import {View, Text, TouchableOpacity, ViewStyle, Image, TextStyle, TouchableOpacityProps} from 'react-native';
 import React from 'react';
 import {styles} from './style';
 import BackArrowIcon from '../../assets/png/arrow-left.png';
 import LinearGradient from 'react-native-linear-gradient';
 
-interface ButtonProps {
+interface ButtonProps extends TouchableOpacityProps{
   children: React.ReactNode;
   onPress?: () => void;
   style?: ViewStyle;
-  props?: any;
   component?: React.ReactNode;
-  type?: 'button' | 'link' | 'back-icon' | 'button-icon' | 'ghost';
+  type?: 'button' | 'link' | 'back-icon' | 'button-icon' | 'ghost' | 'none';
   Icon?: any;
   iconPosition?: 'left' | 'right';
   linearGradient?: boolean;
   colors?: (string | number)[];
+  textStyles?: TextStyle;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -27,6 +27,7 @@ const Button: React.FC<ButtonProps> = ({
   iconPosition,
   linearGradient = false,
   colors = [],
+  textStyles,
   ...props
 }) => {
   const buttonType = () => {
@@ -34,13 +35,13 @@ const Button: React.FC<ButtonProps> = ({
       case 'button':
         return (
           <View style={[styles.button, style]}>
-            <Text style={styles.buttonText}>{children}</Text>
+            <Text style={[styles.buttonText, textStyles]}>{children}</Text>
           </View>
         );
       case 'link':
         return (
           <View style={[{alignItems: 'center'}, style]}>
-            <Text style={[styles.linkButtonText]}>{children}</Text>
+            <Text style={[styles.linkButtonText, textStyles]}>{children}</Text>
           </View>
         );
       case 'back-icon':
@@ -64,7 +65,7 @@ const Button: React.FC<ButtonProps> = ({
           </View>
         );
       default:
-        return component;
+        return children;
     }
   };
   return (

@@ -18,7 +18,7 @@ import {styles} from './style';
 import GroupIcon from '../../../components/groupIcon';
 import ModalWrapper from '../../../components/modal/Modal';
 
-export const LogInScreen: LoginScreenFc = () => {
+export const LogInScreen: LoginScreenFc = ({navigation}) => {
   const [modalVisible, setModalVisible] = useState(false);
   return (
     <View style={styles.container}>
@@ -43,7 +43,13 @@ export const LogInScreen: LoginScreenFc = () => {
         </View>
       </View>
       <View style={{gap: 10}}>
-        <Button type="button">Sign up with Tria</Button>
+        <Button
+          type="button"
+          onPress={() => {
+            navigation.navigate('SignupScreen');
+          }}>
+          Sign up with Tria
+        </Button>
 
         <LinearGradientWrapper>
           <Button
@@ -60,7 +66,7 @@ export const LogInScreen: LoginScreenFc = () => {
             Icon={<Apple />}
             iconPosition="left"
             style={styles.iconButton}>
-            <Text style={styles.iconButtonText}>Continue with Google</Text>
+            <Text style={styles.iconButtonText}>Continue with Apple</Text>
           </Button>
         </LinearGradientWrapper>
         <LinearGradientWrapper>
@@ -68,8 +74,14 @@ export const LogInScreen: LoginScreenFc = () => {
             type="button-icon"
             Icon={<MailIcon />}
             iconPosition="left"
-            style={styles.iconButton}>
-            <Text style={styles.iconButtonText}>Continue with Google</Text>
+            style={styles.iconButton}
+            onPress={()=> {
+              navigation.navigate('EmailLoginScreen')
+            }}
+            >
+            <Text style={styles.iconButtonText}>
+              Continue with Email/ Phone
+            </Text>
           </Button>
         </LinearGradientWrapper>
         <LinearGradientWrapper>
@@ -83,16 +95,19 @@ export const LogInScreen: LoginScreenFc = () => {
           </Button>
         </LinearGradientWrapper>
 
-        <Button type="ghost">Log in</Button>
+        <Button
+          type="ghost"
+          onPress={() => {
+            navigation.navigate('UserNameLoginScreen');
+          }}>
+          Log in
+        </Button>
       </View>
 
       <ModalWrapper
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}>
-        <Text
-          style={styles.modalTitle}>
-          Continue with Others
-        </Text>
+        <Text style={styles.modalTitle}>Continue with Others</Text>
         <LinearGradientWrapper>
           <Button
             type="button-icon"

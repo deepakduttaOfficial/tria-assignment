@@ -6,7 +6,7 @@ import TriaImage from '../../../assets/png/tria.png';
 import SplashImage from '../../../assets/png/splash.png';
 import {animationStyle} from './animationStyle';
 import {useNavigation} from '@react-navigation/native';
-import { OnboardingScreenFc } from '../../../navigation/stack-param-list';
+import {OnboardingScreenFc} from '../../../navigation/stack-param-list';
 // import { OnboardingScreenFc } from '@navigation/stack-param-list';
 
 export const OnboardingScreen: OnboardingScreenFc = () => {
@@ -101,12 +101,15 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
           }}>
           Get started
         </Button>
-        <Button type="link" style={{marginTop: 20}}>
+        <Button
+          type="link"
+          style={{marginTop: 20}}
+          onPress={() => {
+            navigation.navigate('HomeStack');
+          }}>
           Continue as Guest
         </Button>
       </View>
     </View>
   );
 };
-
-
