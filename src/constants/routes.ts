@@ -10,5 +10,8 @@ export enum ROUTES {
   WALLET_SCREEN = 'WalletScreen',
   HOME_STACK = 'HomeStack',
   HOME_SCREEN = 'HomeScreen',
-  BOTTOM_STACK = 'BottomStack', 
+  BOTTOM_STACK = 'BottomStack',
+  SEARCH_SCREEN = 'SearchScreen',
+  DASHBOARD_SCREEN = 'DashboardScreen',
+  HISTORY_SCREEN = 'HistoryScreen',
 };

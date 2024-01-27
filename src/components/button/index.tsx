@@ -7,7 +7,7 @@ import LinearGradient from 'react-native-linear-gradient';
 interface ButtonProps extends TouchableOpacityProps{
   children: React.ReactNode;
   onPress?: () => void;
-  style?: ViewStyle;
+  style?: ViewStyle | Array<ViewStyle | null | undefined>;
   component?: React.ReactNode;
   type?: 'button' | 'link' | 'back-icon' | 'button-icon' | 'ghost' | 'none';
   Icon?: any;

@@ -17,6 +17,9 @@ export type OnboardingStackParamList = {
 export type BottomStackParamList = {
   [ROUTES.BOTTOM_STACK]: {};
   [ROUTES.HOME_SCREEN]: {};
+  [ROUTES.SEARCH_SCREEN]: {};
+  [ROUTES.DASHBOARD_SCREEN]: {};
+  [ROUTES.HISTORY_SCREEN]: {};
 }
 
 export type HomeStackParamList = {
@@ -64,4 +67,5 @@ export type HomeScreenFc = React.FC<
 export type ButtonScreenFc = React.FC<
   NativeStackScreenProps<BottomStackParamList, ROUTES.BOTTOM_STACK>
 >;
+
 
