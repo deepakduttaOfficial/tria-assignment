@@ -4,19 +4,20 @@ import {styles} from './style';
 import Button from '../../../components/button';
 import TriaImage from '../../../assets/png/tria.png';
 import SplashImage from '../../../assets/png/splash.png';
-import {animationStyle} from './animationStyle';
+import {animationStyle, generateRotationInterpolation} from './animationStyle';
 import {useNavigation} from '@react-navigation/native';
 import {OnboardingScreenFc} from '../../../navigation/stack-param-list';
-// import { OnboardingScreenFc } from '@navigation/stack-param-list';
 
 export const OnboardingScreen: OnboardingScreenFc = () => {
   const animation = useRef(new Animated.Value(0)).current;
+  const animated = useRef(new Animated.Value(0)).current;
   const navigation = useNavigation();
   const [isClick, setIsClick] = useState(false);
+  const [spinAnimation, setSpinAnimation] = useState(false);
   const startAnimation = () => {
     Animated.timing(animation, {
       toValue: isClick ? 0 : 1,
-      duration: 400,
+      duration: 600,
       useNativeDriver: true,
     }).start();
   };
@@ -25,6 +26,26 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
     startAnimation();
     return () => {};
   });
+
+  useEffect(() => {
+    const startAnimation = () => {
+      animated.setValue(0);
+      Animated.timing(animated, {
+        toValue: 1,
+        duration: 4000,
+        useNativeDriver: true,
+      }).start(({finished}) => {
+        if (finished) {
+          startAnimation();
+        }
+      });
+    };
+    setTimeout(() => {
+      setSpinAnimation(true);
+      startAnimation();
+    }, 550);
+  }, []);  
+
   return (
     <View style={styles.container}>
       <View style={{alignItems: 'center', marginTop: 25}}>
@@ -35,7 +56,6 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
 
       <View
         style={{
-          // position: 'relative',
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
@@ -79,7 +99,8 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
                     marginTop: -50,
                     zIndex: -10,
                   },
-                  item.animation,
+                  spinAnimation && {transform: generateRotationInterpolation(animated, item.rotationPoint || 0, item.scale)},
+                  !spinAnimation && item.animation,
                 ]}
               />
             );

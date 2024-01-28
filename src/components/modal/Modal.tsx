@@ -1,16 +1,21 @@
-import {View, Text, Modal} from 'react-native';
-import React, { Children } from 'react';
-import LinearGradientWrapper from '../linearGradient/LinearGradient';
+import {Modal, Text, TouchableOpacity, View} from 'react-native';
+import React, {Children} from 'react';
+
 import Button from '../button';
-import { styles } from './style';
+import LinearGradientWrapper from '../linearGradient/LinearGradient';
+import {styles} from './style';
 
 interface ButtonModalProps {
   modalVisible: boolean;
   setModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
-  children?: React.ReactNode
+  children?: React.ReactNode;
 }
 
-const ModalWrapper = ({modalVisible, setModalVisible, children}: ButtonModalProps) => {
+const ModalWrapper = ({
+  modalVisible,
+  setModalVisible,
+  children,
+}: ButtonModalProps) => {
   return (
     <Modal
       animationType="slide"
@@ -19,13 +24,15 @@ const ModalWrapper = ({modalVisible, setModalVisible, children}: ButtonModalProp
       onRequestClose={() => {
         setModalVisible(!modalVisible);
       }}>
-      <View style={styles.modalContainer}>
+      <TouchableOpacity
+        activeOpacity={1}
+        onPress={() => {
+          setModalVisible(!modalVisible);
+        }}
+        style={styles.modalContainer}>
         <View style={{flex: 1}} />
-        <View
-          style={styles.contentContainer}>
-          {children}
-        </View>
-      </View>
+        <View style={styles.contentContainer}>{children}</View>
+      </TouchableOpacity>
     </Modal>
   );
 };

@@ -1,5 +1,5 @@
 import {View, Text, Image} from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {LoginScreenFc} from '../../../navigation/stack-param-list';
 import Twitter from '../../../assets/png/twitter.png';
 import Linkedin from '../../../assets/png/linkedin.png';
@@ -17,9 +17,47 @@ import LinearGradientWrapper from '../../../components/linearGradient/LinearGrad
 import {styles} from './style';
 import GroupIcon from '../../../components/groupIcon';
 import ModalWrapper from '../../../components/modal/Modal';
+import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+import auth from '@react-native-firebase/auth';
+
 
 export const LogInScreen: LoginScreenFc = ({navigation}) => {
   const [modalVisible, setModalVisible] = useState(false);
+  const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    GoogleSignin.configure({
+      webClientId: '1093238489649-o91ki0m7b7r4mqovmsk0m1enf7in5j95.apps.googleusercontent.com',
+      offlineAccess: false,
+    });
+    
+  }, []);
+
+  const signInWithGoogle = async () => {
+    try {
+      setLoading(true)
+      await GoogleSignin.hasPlayServices();
+      const userInfo = await GoogleSignin.signIn();
+      const googleCredential = auth.GoogleAuthProvider.credential(userInfo.idToken);
+      const login = await auth().signInWithCredential(googleCredential);
+      console.log(login);
+      
+    } catch (error) {
+      console.log(JSON.stringify(error), "error");
+      
+      // if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+      //   // User canceled the sign in
+      // } else if (error.code === statusCodes.IN_PROGRESS) {
+      //   // Operation (e.g. sign in) is in progress already
+      // } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+      //   // Play services not available or outdated
+      // } else {
+      //   // Some other error happened
+      // }
+    } finally {
+      setLoading(false)
+    }
+  };
   return (
     <View style={styles.container}>
       <View style={styles.textContainer}>
@@ -56,7 +94,9 @@ export const LogInScreen: LoginScreenFc = ({navigation}) => {
             type="button-icon"
             Icon={<Google />}
             iconPosition="left"
-            style={styles.iconButton}>
+            style={styles.iconButton}
+            onPress={signInWithGoogle}
+            >
             <Text style={styles.iconButtonText}>Continue with Google</Text>
           </Button>
         </LinearGradientWrapper>

@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "1093238489649",
+    "project_id": "tria-82355",
+    "storage_bucket": "tria-82355.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1093238489649:android:67d6e18a2badc3cea80b10",
+        "android_client_info": {
+          "package_name": "com.crypto"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1093238489649-o91ki0m7b7r4mqovmsk0m1enf7in5j95.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClJQIvfH4mRc97CO50LNgQNxMd6qlDJKM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1093238489649-o91ki0m7b7r4mqovmsk0m1enf7in5j95.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1093238489649-lnc0rukdm0erg5f87bo3p3l36h7tj781.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.reactjs.native.example.crypto"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,4 +1,3 @@
-import SplashImage from '../../../assets/png/splash.png';
 import Ethereum from '../../../assets/png/Ethereum.png';
 import Celo from '../../../assets/png/Celo.png';
 import Binance from '../../../assets/png/Binance.png';
@@ -6,10 +5,18 @@ import Fantom from '../../../assets/png/Fantom.png';
 import Polygon from '../../../assets/png/Polygon.png';
 import BTCStacks from '../../../assets/png/BTCStacks.png';
 import Optimism from '../../../assets/png/Optimism.png';
+import { Animated, TransformsStyle } from 'react-native';
+
+interface IAnimationStyle  {
+  animation: TransformsStyle
+  imageUri: any
+  rotationPoint?: number
+  scale?: number[]
+}
+
 export const animationStyle = (animation: any) => {
-  const animationStyle = [
+  const animationStyle: IAnimationStyle[] = [
     {
-      position: 'top',
       animation: {
         transform: [
           {
@@ -33,9 +40,10 @@ export const animationStyle = (animation: any) => {
         ],
       },
       imageUri: Ethereum,
+      rotationPoint: 0.05,
+      scale: [0.7, 0.8]
     },
     {
-      position: 'bottom',
       animation: {
         transform: [
           {
@@ -59,6 +67,8 @@ export const animationStyle = (animation: any) => {
         ],
       },
       imageUri: Celo,
+      rotationPoint: 0.60,
+      scale: [0.7, 1]
     },
     {
       animation: {
@@ -84,6 +94,8 @@ export const animationStyle = (animation: any) => {
         ],
       },
       imageUri: Polygon,
+      rotationPoint: 0.45,
+      scale: [0.7, 1]
     },
     {
       animation: {
@@ -109,6 +121,8 @@ export const animationStyle = (animation: any) => {
         ],
       },
       imageUri: Binance,
+      rotationPoint: 0.20,
+      scale: [0.7, 1]
     },
     {
       animation: {
@@ -134,6 +148,8 @@ export const animationStyle = (animation: any) => {
         ],
       },
       imageUri: Fantom,
+      rotationPoint: 0.32,
+      scale: [0.7, 1]
     },
     {
       animation: {
@@ -159,6 +175,8 @@ export const animationStyle = (animation: any) => {
         ],
       },
       imageUri: BTCStacks,
+      rotationPoint: 0.75,
+      scale: [0.1, 0.5]
     },
     {
       animation: {
@@ -184,7 +202,38 @@ export const animationStyle = (animation: any) => {
         ],
       },
       imageUri: Optimism,
+      rotationPoint: 0.90,
+      scale: [0.5, 0.8]
     },
   ];
   return animationStyle;
+};
+
+
+export const generateRotationInterpolation = (animated:any, startRotationPoint: number, itemScale?: number[]) => {
+  const generateInterpolation = (sinCos: any) => {
+    const snapshot = 50;
+    const radius = 130;
+    const inputRange = [];
+    const outputRange = [];
+
+    for (let i = 0; i <= snapshot; ++i) {
+      const value = i / snapshot;
+      const phase = value * Math.PI * 2 + startRotationPoint * Math.PI * 2;
+      const move = sinCos(phase) * radius;
+      inputRange.push(value);
+      outputRange.push(move);
+    }
+
+    return animated.interpolate({ inputRange, outputRange });
+  };
+
+  const translateX = generateInterpolation(Math.sin);
+  const translateY = generateInterpolation((value: any) => -Math.cos(value));
+  const scale = animated.interpolate({
+    inputRange: [0, 0],
+    outputRange: itemScale || [0.5, 1]
+  });
+
+  return [{translateY}, {translateX}, {scale}];
 };
