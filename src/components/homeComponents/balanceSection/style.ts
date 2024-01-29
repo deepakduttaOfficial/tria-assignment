@@ -38,5 +38,8 @@ export const styles = StyleSheet.create({
         color: '#38CF1F',
         fontSize: 16,
         fontWeight: '300',
+    },
+    successTextDay: {
+        color: '#FAFAFAB2'
     }
 })

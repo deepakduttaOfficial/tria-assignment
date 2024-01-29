@@ -49,31 +49,19 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
 
   return (
     <View style={styles.container}>
-      <View style={{alignItems: 'center', marginTop: 25}}>
-        <Text style={{color: '#FAFAFA', fontSize: 16}}>
+      <View style={styles.headerContainer}>
+        <Text style={styles.title}>
           Experience omni-presence
         </Text>
       </View>
 
       <View
-        style={{
-          flex: 1,
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
+        style={styles.animationContainer}>
         <View style={{marginTop: 50}}>
           <Animated.Image
             source={SplashImage}
             style={[
-              {
-                width: 200,
-                height: 200,
-                borderRadius: 100,
-                position: 'absolute',
-                alignSelf: 'center',
-                top: '50%',
-                marginTop: -100,
-              },
+              styles.splashImageStyle,
               {
                 transform: [
                   {
@@ -92,14 +80,7 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
                 key={index}
                 source={item.imageUri}
                 style={[
-                  {
-                    borderRadius: 50,
-                    position: 'absolute',
-                    alignSelf: 'center',
-                    top: '50%',
-                    marginTop: -50,
-                    zIndex: -10,
-                  },
+                  styles.childImageStyle,
                   {
                     transform: generateRotationInterpolation(
                       animated,
@@ -118,7 +99,7 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
       <View>
         <View style={styles.logoContainerStyle}>
           <Image source={TriaImage} />
-          <Text style={{textAlign: 'center', marginTop: 20}}>
+          <Text style={styles.subText}>
             One name, {'\n'} all things Web3
           </Text>
         </View>

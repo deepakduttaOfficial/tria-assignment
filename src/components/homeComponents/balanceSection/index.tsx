@@ -22,7 +22,7 @@ const BalanceSection = () => {
           <QRsmall />
         </View>
         <Text style={styles.successText}>
-          $12.11 (+2.5%) <Text style={{color: '#FAFAFAB2'}}>{" "}Today</Text>
+          $12.11 (+2.5%) <Text style={styles.successTextDay}>{" "}Today</Text>
         </Text>
       </View>
       <View style={styles.cardContainer}>

@@ -30,13 +30,13 @@ export const SignupScreen: SignupScreenFc = ({navigation}) => {
               <Image source={SignUpScreenImage1} />
               <Image source={SignUpScreenImage1} />
             </View>
-            <Input style={{color: 'white'}} type="text" text="@tria" />
+            <Input style={styles.textWhite} type="text" text="@tria" />
             <View style={styles.userNameContainer}>
               <View style={styles.iconTextContainer}>
                 <Right />
                 <Text style={styles.userNameText}>username available</Text>
               </View>
-              <Button style={styles.freeButton} textStyles={{color: '#ffffff'}}>
+              <Button style={styles.freeButton} textStyles={styles.textWhite}>
                 Free
               </Button>
             </View>

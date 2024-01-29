@@ -12,7 +12,7 @@ import {styles} from './style';
 export const EmailLoginScreen: EmailLoginScreenFc = ({navigation}) => {
   return (
     <BodyContainer isKeyboardView={true}>
-      <View style={{flex: 1, justifyContent: 'space-between'}}>
+      <View style={styles.container}>
         <Header title="Login to Tria" subTitle="to access your Tria wallet" />
         <InputCard
           title="Enter your email"

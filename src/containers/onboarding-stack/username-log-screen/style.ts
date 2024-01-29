@@ -25,4 +25,5 @@ export const styles = StyleSheet.create({
   passwordContainer: {
     gap: 10,
   },
+  headerContainer: {flex: 1, justifyContent: 'space-between'}
 });

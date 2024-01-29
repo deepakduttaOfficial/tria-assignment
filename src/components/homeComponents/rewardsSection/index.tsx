@@ -12,7 +12,7 @@ const RewardsSection = () => {
   const renderItem = (color: any) => (
     <CarouselCard
       colors={color}
-      style={{paddingHorizontal: 10, gap: 40}}
+      style={styles.carouselContainer}
       locations={[0, 5, 0]}>
       <View style={styles.header}>
         <Button type="none">
@@ -25,7 +25,7 @@ const RewardsSection = () => {
         <XpCard
           xp="125 XP"
           buttonStyle={styles.buttonStyle}
-          xpStyle={{color: '#fff'}}
+          xpStyle={styles.xpText}
         />
       </View>
       <View style={[styles.header]}>

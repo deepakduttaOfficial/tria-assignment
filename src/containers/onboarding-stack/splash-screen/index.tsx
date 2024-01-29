@@ -41,15 +41,7 @@ export const SplashScreen: SplashScreenFc = () => {
           <Animated.Image
             source={SplashImage}
             style={[
-              {
-                width: 200,
-                height: 200,
-                borderRadius: 100,
-                position: 'absolute',
-                alignSelf: 'center',
-                top: '50%',
-                marginTop: -100,
-              },
+              styles.imageStyle,
               {
                 transform: [
                   {

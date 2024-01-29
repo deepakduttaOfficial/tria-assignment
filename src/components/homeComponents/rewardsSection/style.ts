@@ -23,4 +23,8 @@ export const styles = StyleSheet.create({
         backgroundColor: '#1C1B3D',
         paddingHorizontal: 10,
     },
+    carouselContainer: {paddingHorizontal: 10, gap: 40},
+    xpText: {
+        color: '#FFFFFF'
+    }
 })

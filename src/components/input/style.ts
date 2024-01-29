@@ -26,5 +26,6 @@ export const styles = StyleSheet.create({
   label: {
     color: '#FFFFFF66',
     alignSelf: 'flex-start',
-  }
+  },
+  iconStyle: {height: 20, width: 20}
 });

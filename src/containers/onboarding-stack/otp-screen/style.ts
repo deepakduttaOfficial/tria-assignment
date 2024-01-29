@@ -19,5 +19,6 @@ export const styles = StyleSheet.create({
   },
   cardStyle: {
     marginBottom: 100,
-  }
+  },
+  container: {flex: 1, justifyContent: 'space-between'}
 });

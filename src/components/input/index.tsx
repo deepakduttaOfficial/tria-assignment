@@ -39,7 +39,7 @@ const Input = ({
         <TouchableOpacity
           onPress={onIconPress}
           style={[styles.placeHolder, childStyle]}>
-          <Icon style={{height: 20, width: 20}}/>
+          <Icon style={styles.iconStyle}/>
         </TouchableOpacity>
       ) : (
         <Text style={[styles.placeHolder, childStyle]}>{text}</Text>

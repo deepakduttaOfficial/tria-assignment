@@ -14,4 +14,5 @@ export const styles = StyleSheet.create({
   buttonStyle: {
     paddingHorizontal: 80,
   },
+  container: {flex: 1, justifyContent: 'space-between'}
 });

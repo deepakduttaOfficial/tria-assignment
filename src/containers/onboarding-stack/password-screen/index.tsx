@@ -45,7 +45,7 @@ export const PasswordScreen: PasswordScreenFc = ({navigation}) => {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={{flex: 1, justifyContent: 'space-between'}}>
+        <View style={styles.bodyContainer}>
           <View style={styles.header}>
             <Text style={styles.title}>Create Password</Text>
             <Text style={styles.subTitle}>protect your account</Text>

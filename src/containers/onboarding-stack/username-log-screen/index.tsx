@@ -29,7 +29,7 @@ export const UserNameLoginScreen: UserNameLoginScreenFc = ({navigation}) => {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={{flex: 1, justifyContent: 'space-between'}}>
+        <View style={styles.headerContainer}>
           <Header title="Login to Tria" subTitle="to access your Tria wallet" />
           <View style={styles.passwordContainer}>
             <Text style={styles.credential}>Enter credentials</Text>

@@ -94,4 +94,5 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  textWhite: {color: 'white'}
 });

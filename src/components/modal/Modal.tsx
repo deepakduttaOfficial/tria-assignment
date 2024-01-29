@@ -1,8 +1,5 @@
-import {Modal, Text, TouchableOpacity, View} from 'react-native';
-import React, {Children} from 'react';
-
-import Button from '../button';
-import LinearGradientWrapper from '../linearGradient/LinearGradient';
+import {Modal, TouchableOpacity, View} from 'react-native';
+import React from 'react';
 import {styles} from './style';
 
 interface ButtonModalProps {

@@ -2,6 +2,7 @@ import React from 'react';
 import LinearGradient, {
   LinearGradientProps,
 } from 'react-native-linear-gradient';
+import { styles } from './style';
 
 const LinearGradientWrapper = ({
   children,
@@ -15,7 +16,7 @@ const LinearGradientWrapper = ({
       colors={colors}
       start={start}
       end={end}
-      style={[{borderRadius: 58}, style]}>
+      style={[styles.linearGradient, style]}>
       {children}
     </LinearGradient>
   );
