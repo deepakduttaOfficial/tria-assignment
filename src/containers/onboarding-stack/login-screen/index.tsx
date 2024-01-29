@@ -1,34 +1,36 @@
-import {View, Text, Image} from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
-import {LoginScreenFc} from '../../../navigation/stack-param-list';
-import Twitter from '../../../assets/png/twitter.png';
-import Linkedin from '../../../assets/png/linkedin.png';
-import Mail from '../../../assets/png/mail.png';
-import Robot from '../../../assets/png/robot.png';
-import Instagram from '../../../assets/png/instagram.png';
-import Google from '../../../assets/svg/Google.svg';
-import Apple from '../../../assets/svg/Apple.svg';
-import MailIcon from '../../../assets/svg/mail.svg';
-import X from '../../../assets/svg/X.svg';
-import FaceBook from '../../../assets/svg/facebook.svg';
-import Discord from '../../../assets/svg/Discord.svg';
-import Button from '../../../components/button';
-import LinearGradientWrapper from '../../../components/linearGradient/LinearGradient';
-import {styles} from './style';
-import GroupIcon from '../../../components/groupIcon';
-import ModalWrapper from '../../../components/modal/Modal';
 import {
   GoogleSignin,
   statusCodes,
 } from '@react-native-google-signin/google-signin';
-import auth from '@react-native-firebase/auth';
-import CustomActionSheet from '../../../components/customActionSheet';
+import {Image, Text, View} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+
 import {ActionSheetRef} from 'react-native-actions-sheet';
+import Apple from '../../../assets/svg/Apple.svg';
+import Button from '../../../components/button';
+// import auth from '@react-native-firebase/auth';
+import CustomActionSheet from '../../../components/customActionSheet';
+import Discord from '../../../assets/svg/Discord.svg';
+import FaceBook from '../../../assets/svg/facebook.svg';
+import Google from '../../../assets/svg/Google.svg';
+import GroupIcon from '../../../components/groupIcon';
+import Instagram from '../../../assets/png/instagram.png';
+import LinearGradientWrapper from '../../../components/linearGradient/LinearGradient';
+import Linkedin from '../../../assets/png/linkedin.png';
+import {LoginScreenFc} from '../../../navigation/stack-param-list';
+import Mail from '../../../assets/png/mail.png';
+import MailIcon from '../../../assets/svg/mail.svg';
+import ModalWrapper from '../../../components/modal/Modal';
+import Robot from '../../../assets/png/robot.png';
+import Twitter from '../../../assets/png/twitter.png';
+import X from '../../../assets/svg/X.svg';
+import {styles} from './style';
 
 GoogleSignin.configure({
   webClientId:
-    '638880497291-9r8hs6d7ggmmrk9i2au687o887h3nf0b.apps.googleusercontent.com',
+    '1093238489649-lnc0rukdm0erg5f87bo3p3l36h7tj781.apps.googleusercontent.com',
   offlineAccess: false,
+  iosClientId: '1093238489649-lnc0rukdm0erg5f87bo3p3l36h7tj781.apps.googleusercontent.com',
   scopes: ['profile', 'email'],
 });
 export const LogInScreen: LoginScreenFc = ({navigation}) => {
@@ -39,14 +41,14 @@ export const LogInScreen: LoginScreenFc = ({navigation}) => {
     try {
       setLoading(true);
       await GoogleSignin.hasPlayServices({showPlayServicesUpdateDialog: true});
-      const {idToken} = await GoogleSignin.signIn();
-      console.log(idToken, 'idToken');
+      const userInfo = await GoogleSignin.signIn();
+      console.log(userInfo, "user info")
       
       // Create a Google credential with the token
-      const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+      // const googleCredential = auth.GoogleAuthProvider.credential(idToken);
 
-      // Sign-in the user with the credential
-      return auth().signInWithCredential(googleCredential);
+      // // Sign-in the user with the credential
+      // return auth().signInWithCredential(googleCredential);
 
     } catch (error) {
       console.log(JSON.stringify(error), 'error');

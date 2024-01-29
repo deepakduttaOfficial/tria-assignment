@@ -1,19 +1,26 @@
-import {View, Text, ViewStyle, TextStyle} from 'react-native';
-import React from 'react';
-import LinearGradientWrapper from '../../linearGradient/LinearGradient';
-import {styles} from './style';
-import Sparkles from '../../../assets/svg/sparkles.svg';
+import {Text, TextStyle, View, ViewStyle} from 'react-native';
+
 import Button from '../../button';
+import LinearGradientWrapper from '../../linearGradient/LinearGradient';
+import React from 'react';
+import Sparkles from '../../../assets/svg/sparkles.svg';
+import {styles} from './style';
 
 interface XpCardProps {
   xp?: string;
   style?: ViewStyle;
-  xpStyle?: TextStyle
-  buttonStyle?: ViewStyle
-  iconStyle? : ViewStyle
+  xpStyle?: TextStyle;
+  buttonStyle?: ViewStyle;
+  iconStyle?: ViewStyle;
 }
 
-export const XpCard = ({xp, style, xpStyle, buttonStyle, iconStyle}: XpCardProps) => {
+export const XpCard = ({
+  xp,
+  style,
+  xpStyle,
+  buttonStyle,
+  iconStyle,
+}: XpCardProps) => {
   return (
     <LinearGradientWrapper
       style={[styles.container, style]}

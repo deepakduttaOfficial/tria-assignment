@@ -1,12 +1,13 @@
-import {Image, Text, View, Animated} from 'react-native';
+import {Animated, Image, Text, View} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
-import {styles} from './style';
-import Button from '../../../components/button';
-import TriaImage from '../../../assets/png/tria.png';
-import SplashImage from '../../../assets/png/splash.png';
 import {animationStyle, generateRotationInterpolation} from './animationStyle';
-import {useNavigation} from '@react-navigation/native';
+
+import Button from '../../../components/button';
 import {OnboardingScreenFc} from '../../../navigation/stack-param-list';
+import SplashImage from '../../../assets/png/splash.png';
+import TriaImage from '../../../assets/png/tria.png';
+import {styles} from './style';
+import {useNavigation} from '@react-navigation/native';
 
 export const OnboardingScreen: OnboardingScreenFc = () => {
   const animation = useRef(new Animated.Value(0)).current;
@@ -44,7 +45,7 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
       setSpinAnimation(true);
       startAnimation();
     }, 550);
-  }, []);  
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -99,8 +100,14 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
                     marginTop: -50,
                     zIndex: -10,
                   },
-                  spinAnimation && {transform: generateRotationInterpolation(animated, item.rotationPoint || 0, item.scale)},
-                  !spinAnimation && item.animation,
+                  {
+                    transform: generateRotationInterpolation(
+                      animated,
+                      item.rotationPoint || 0,
+                      item.scale,
+                    ),
+                  },
+                  // !spinAnimation && item.animation,
                 ]}
               />
             );
