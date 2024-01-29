@@ -1,18 +1,19 @@
 import {
-  View,
-  Text,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
+  Text,
   TouchableWithoutFeedback,
-  Keyboard,
+  View,
 } from 'react-native';
 import React, {useState} from 'react';
-import {UserNameLoginScreenFc} from '../../../navigation/stack-param-list';
-import {styles} from './style';
-import Input from '../../../components/input';
-import Hide from '../../../assets/svg/hide.svg';
+
 import Button from '../../../components/button';
 import Header from '../../../components/header';
+import Hide from '../../../assets/svg/hide.svg';
+import Input from '../../../components/input';
+import {UserNameLoginScreenFc} from '../../../navigation/stack-param-list';
+import {styles} from './style';
 
 export const UserNameLoginScreen: UserNameLoginScreenFc = ({navigation}) => {
   const [userInput, setUserInput] = useState({
@@ -53,7 +54,7 @@ export const UserNameLoginScreen: UserNameLoginScreenFc = ({navigation}) => {
             <Button
               style={styles.buttonStyle}
               onPress={() => {
-                // navigation.navigate('LoginScreen');
+                navigation.replace('HomeStack');
               }}
               // disabled={!passwordValidation()}
             >

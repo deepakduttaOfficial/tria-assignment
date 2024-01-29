@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   },
   popUpStyle: {
     gap: 12,
-    paddingHorizontal: 10
-  }
-
+    paddingHorizontal: 10,
+    marginBottom: 30,
+  },
 });

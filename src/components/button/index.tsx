@@ -1,10 +1,19 @@
-import {View, Text, TouchableOpacity, ViewStyle, Image, TextStyle, TouchableOpacityProps} from 'react-native';
-import React from 'react';
-import {styles} from './style';
+import {
+  Image,
+  Text,
+  TextStyle,
+  TouchableOpacity,
+  TouchableOpacityProps,
+  View,
+  ViewStyle,
+} from 'react-native';
+
 import BackArrowIcon from '../../assets/png/arrow-left.png';
 import LinearGradient from 'react-native-linear-gradient';
+import React from 'react';
+import {styles} from './style';
 
-interface ButtonProps extends TouchableOpacityProps{
+interface ButtonProps extends TouchableOpacityProps {
   children: React.ReactNode;
   onPress?: () => void;
   style?: ViewStyle | Array<ViewStyle | null | undefined>;

@@ -1,4 +1,4 @@
-import {StyleSheet, PixelRatio} from 'react-native';
+import {PixelRatio, StyleSheet} from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -37,6 +37,7 @@ export const styles = StyleSheet.create({
   },
   buttonStyle: {
     paddingHorizontal: 80,
+    marginBottom: 20,
   },
   termsAndConditionsText: {
     fontSize: 15,

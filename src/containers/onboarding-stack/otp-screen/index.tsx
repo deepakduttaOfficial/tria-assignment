@@ -1,15 +1,18 @@
-import {View, Text} from 'react-native';
-import React from 'react';
-import {OtpScreenFc} from '../../../navigation/stack-param-list';
+import {Text, View} from 'react-native';
+
 import {BodyContainer} from '../../../components/card/bodyContainer';
-import OtpInputs from 'react-native-otp-inputs';
+import Button from '../../../components/button';
 import Header from '../../../components/header';
 import InputCard from '../../../components/card/input-card';
+import OtpInputs from 'react-native-otp-inputs';
+import {OtpScreenFc} from '../../../navigation/stack-param-list';
+import {ROUTES} from '../../../constants';
+import React from 'react';
 import {styles} from './style';
-import Button from '../../../components/button';
-import { ROUTES } from '../../../constants';
 
 const OtpScreen: OtpScreenFc = ({navigation}) => {
+  const numberOfInputs = 6;
+
   return (
     <BodyContainer isKeyboardView={true}>
       <View style={{flex: 1, justifyContent: 'space-between'}}>
@@ -19,8 +22,12 @@ const OtpScreen: OtpScreenFc = ({navigation}) => {
           subTitle="We’ve sent you the OTP via email. Please enter to continue..."
           style={styles.cardStyle}>
           <OtpInputs
-            handleChange={code => console.log(code)}
-            numberOfInputs={6}
+            handleChange={code => {
+              if (code.length === numberOfInputs) {
+                navigation?.replace('HomeStack');
+              }
+            }}
+            numberOfInputs={numberOfInputs}
             autofillFromClipboard={true}
             style={styles.inputContainerStyle}
             inputStyles={styles.inputStyle}
@@ -28,7 +35,7 @@ const OtpScreen: OtpScreenFc = ({navigation}) => {
           <Button
             type="link"
             onPress={() => navigation.navigate(ROUTES.WALLET_SCREEN)}>
-            Resend OTP
+            Resend Code
           </Button>
         </InputCard>
         <View />

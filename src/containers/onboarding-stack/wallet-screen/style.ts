@@ -58,7 +58,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 20,
-    marginTop: 30,
+    marginVertical: 30,
   },
   buttonStyle: {
     paddingHorizontal: 80,

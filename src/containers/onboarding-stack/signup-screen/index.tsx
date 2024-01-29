@@ -1,12 +1,13 @@
-import {View, Text, Image} from 'react-native';
-import React from 'react';
-import {styles} from './style';
-import {SignupScreenFc} from '../../../navigation/stack-param-list';
-import Button from '../../../components/button';
-import SignUpScreenImage1 from '../../../assets/png/SignUpScreenImage2.png';
-import Right from '../../../assets/svg/right.svg';
-import Input from '../../../components/input';
+import {Image, Text, View} from 'react-native';
+
 import {BodyContainer} from '../../../components/card/bodyContainer';
+import Button from '../../../components/button';
+import Input from '../../../components/input';
+import React from 'react';
+import Right from '../../../assets/svg/right.svg';
+import SignUpScreenImage1 from '../../../assets/png/SignUpScreenImage2.png';
+import {SignupScreenFc} from '../../../navigation/stack-param-list';
+import {styles} from './style';
 
 export const SignupScreen: SignupScreenFc = ({navigation}) => {
   return (
@@ -29,7 +30,7 @@ export const SignupScreen: SignupScreenFc = ({navigation}) => {
               <Image source={SignUpScreenImage1} />
               <Image source={SignUpScreenImage1} />
             </View>
-            <Input type="text" text="@tria" />
+            <Input style={{color: 'white'}} type="text" text="@tria" />
             <View style={styles.userNameContainer}>
               <View style={styles.iconTextContainer}>
                 <Right />

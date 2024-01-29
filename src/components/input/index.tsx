@@ -1,12 +1,13 @@
 import {
-  View,
   Text,
   TextInput,
   TextInputProps,
-  ViewStyle,
   TextStyle,
   TouchableOpacity,
+  View,
+  ViewStyle,
 } from 'react-native';
+
 import React from 'react';
 import {styles} from './style';
 
@@ -17,6 +18,7 @@ interface InputProps extends TextInputProps {
   childStyle?: TextStyle;
   text?: string;
   label?: string;
+  onIconPress?: () => void;
 }
 
 const Input = ({
@@ -26,6 +28,7 @@ const Input = ({
   childStyle,
   text,
   label,
+  onIconPress,
   ...props
 }: InputProps) => {
   return (
@@ -33,8 +36,10 @@ const Input = ({
       {label && <Text style={styles.label}>{label}</Text>}
       <TextInput style={styles.userNameInput} {...props} />
       {type === 'icon' ? (
-        <TouchableOpacity style={[styles.placeHolder, childStyle]}>
-          <Icon />
+        <TouchableOpacity
+          onPress={onIconPress}
+          style={[styles.placeHolder, childStyle]}>
+          <Icon style={{height: 20, width: 20}}/>
         </TouchableOpacity>
       ) : (
         <Text style={[styles.placeHolder, childStyle]}>{text}</Text>

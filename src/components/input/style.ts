@@ -21,6 +21,7 @@ export const styles = StyleSheet.create({
     borderRadius: 12,
     paddingHorizontal: 25,
     width: '100%',
+    color: 'white',
   },
   label: {
     color: '#FFFFFF66',

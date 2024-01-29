@@ -12,8 +12,10 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     backgroundColor: '#FFFFFF0D',
     borderRadius: 12,
-    paddingHorizontal: 15,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
     width: oneSixthWidth,
+    color: '#fff',
   },
   cardStyle: {
     marginBottom: 100,

@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
     borderBottomWidth: 1,
     borderBottomColor: '#FFFFFF66',
+    textDecorationLine: 'underline',
   },
   iconButton: {
     display: 'flex',

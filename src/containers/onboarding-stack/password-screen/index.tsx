@@ -1,19 +1,21 @@
 import {
-  View,
-  Text,
-  Platform,
-  KeyboardAvoidingView,
-  TouchableWithoutFeedback,
   Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Text,
+  TouchableWithoutFeedback,
+  View,
 } from 'react-native';
 import React, {useState} from 'react';
-import {PasswordScreenFc} from '../../../navigation/stack-param-list';
-import {styles} from './style';
-import Input from '../../../components/input';
-import Hide from '../../../assets/svg/hide.svg';
-import PasswordChecker from '../../../components/passwordChecker';
+
 import Button from '../../../components/button';
+import Hide from '../../../assets/svg/hide.svg';
+import Input from '../../../components/input';
+import PasswordChecker from '../../../components/passwordChecker';
+import {PasswordScreenFc} from '../../../navigation/stack-param-list';
 import Right from '../../../assets/svg/right.svg';
+import Show from '../../../assets/svg/eye.svg';
+import {styles} from './style';
 
 export const PasswordScreen: PasswordScreenFc = ({navigation}) => {
   const [userInput, setUserInput] = useState({
@@ -24,10 +26,15 @@ export const PasswordScreen: PasswordScreenFc = ({navigation}) => {
   const handlePasswordChange = (value: string) => (name: string) => {
     setUserInput({...userInput, [name]: value});
   };
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [showConfirmPassword, setShowConfirmPassword] =
+    useState<boolean>(false);
 
   const passwordValidation = () => {
     if (password.length > 4 && confirmPassword.length > 4) {
-      if (password === confirmPassword) return true;
+      if (password === confirmPassword) {
+        return true;
+      }
       return false;
     } else {
       return false;
@@ -57,7 +64,8 @@ export const PasswordScreen: PasswordScreenFc = ({navigation}) => {
               <Input
                 type="icon"
                 Icon={Hide}
-                secureTextEntry={true}
+                onIconPress={() => setShowPassword(!showPassword)}
+                secureTextEntry={showPassword}
                 onChange={value => {
                   handlePasswordChange(value.nativeEvent.text)('password');
                 }}
@@ -66,7 +74,8 @@ export const PasswordScreen: PasswordScreenFc = ({navigation}) => {
               <Input
                 type="icon"
                 Icon={Hide}
-                secureTextEntry={true}
+                onIconPress={() => setShowConfirmPassword(!showConfirmPassword)}
+                secureTextEntry={showConfirmPassword}
                 label="Please confirm your password..."
                 style={{marginTop: 30}}
                 childStyle={{bottom: 25}}
@@ -88,10 +97,8 @@ export const PasswordScreen: PasswordScreenFc = ({navigation}) => {
             <Button
               style={styles.buttonStyle}
               onPress={() => {
-                navigation.navigate('LoginScreen');
-              }}
-              // disabled={!passwordValidation()}
-              >
+                navigation.navigate('WalletScreen');
+              }}>
               Next
             </Button>
           </View>

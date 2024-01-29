@@ -146,7 +146,7 @@ export const LogInScreen: LoginScreenFc = ({navigation}) => {
           </Button>
         </LinearGradientWrapper>
 
-        <Button
+        <Button style={{marginBottom: 20}}
           type="ghost"
           onPress={() => {
             navigation.navigate('UserNameLoginScreen');

@@ -29,7 +29,7 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
   });
 
   useEffect(() => {
-    const startAnimation = () => {
+    const startAnimate = () => {
       animated.setValue(0);
       Animated.timing(animated, {
         toValue: 1,
@@ -37,13 +37,13 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
         useNativeDriver: true,
       }).start(({finished}) => {
         if (finished) {
-          startAnimation();
+          startAnimate();
         }
       });
     };
-    setTimeout(() => {
+    setTimeout(async() => {
       setSpinAnimation(true);
-      startAnimation();
+      startAnimate();
     }, 550);
   }, []);
 
@@ -107,7 +107,7 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
                       item.scale,
                     ),
                   },
-                  // !spinAnimation && item.animation,
+                  item.animation,
                 ]}
               />
             );
@@ -131,7 +131,7 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
         </Button>
         <Button
           type="link"
-          style={{marginTop: 20}}
+          style={{marginVertical: 20}}
           onPress={() => {
             navigation.navigate('HomeStack');
           }}>

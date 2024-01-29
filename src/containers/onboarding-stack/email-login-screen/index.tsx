@@ -1,11 +1,12 @@
-import {View, Text} from 'react-native';
-import React from 'react';
-import {EmailLoginScreenFc} from '../../../navigation/stack-param-list';
+import {Text, View} from 'react-native';
+
 import {BodyContainer} from '../../../components/card/bodyContainer';
-import Header from '../../../components/header';
-import InputCard from '../../../components/card/input-card';
-import Input from '../../../components/input';
 import Button from '../../../components/button';
+import {EmailLoginScreenFc} from '../../../navigation/stack-param-list';
+import Header from '../../../components/header';
+import Input from '../../../components/input';
+import InputCard from '../../../components/card/input-card';
+import React from 'react';
 import {styles} from './style';
 
 export const EmailLoginScreen: EmailLoginScreenFc = ({navigation}) => {
@@ -16,8 +17,7 @@ export const EmailLoginScreen: EmailLoginScreenFc = ({navigation}) => {
         <InputCard
           title="Enter your email"
           subTitle="We’ve sent you the OTP via email. Please enter to continue..."
-          style={styles.cardStyle}
-          >
+          style={styles.cardStyle}>
           <Input />
         </InputCard>
         <View style={styles.bottomSection}>
@@ -30,7 +30,9 @@ export const EmailLoginScreen: EmailLoginScreenFc = ({navigation}) => {
           >
             Next
           </Button>
-          <Button type="link">Login with Phone</Button>
+          <Button style={{marginBottom: 30}} type="link">
+            Login with Phone
+          </Button>
         </View>
       </View>
     </BodyContainer>
