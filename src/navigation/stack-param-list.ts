@@ -1,8 +1,8 @@
-import { NativeStackScreenProps } from '@react-navigation/native-stack/src/types';
+import {NativeStackScreenProps} from '@react-navigation/native-stack/src/types';
 // import { ROUTES } from '@constants';
 
 import React from 'react';
-import { ROUTES } from '../constants';
+import {ROUTES} from '../constants';
 export type OnboardingStackParamList = {
   [ROUTES.ONBOARDING_SCREEN]: {};
   [ROUTES.LOGIN_SCREEN]: {};
@@ -12,6 +12,7 @@ export type OnboardingStackParamList = {
   [ROUTES.EMAIL_LOGIN_SCREEN]: {};
   [ROUTES.OTP_SCREEN]: {};
   [ROUTES.WALLET_SCREEN]: {};
+  [ROUTES.SPLASH_SCREEN]: {};
 };
 
 export type BottomStackParamList = {
@@ -20,13 +21,12 @@ export type BottomStackParamList = {
   [ROUTES.SEARCH_SCREEN]: {};
   [ROUTES.DASHBOARD_SCREEN]: {};
   [ROUTES.HISTORY_SCREEN]: {};
-}
+};
 
 export type HomeStackParamList = {
   [ROUTES.HOME_SCREEN]: {};
   [ROUTES.BOTTOM_STACK]: {};
-}
-
+};
 
 export type OnboardingScreenFc = React.FC<
   NativeStackScreenProps<OnboardingStackParamList, ROUTES.ONBOARDING_SCREEN>
@@ -49,7 +49,10 @@ export type EmailLoginScreenFc = React.FC<
 >;
 
 export type UserNameLoginScreenFc = React.FC<
-  NativeStackScreenProps<OnboardingStackParamList, ROUTES.USER_NAME_LOGIN_SCREEN>
+  NativeStackScreenProps<
+    OnboardingStackParamList,
+    ROUTES.USER_NAME_LOGIN_SCREEN
+  >
 >;
 
 export type OtpScreenFc = React.FC<
@@ -68,4 +71,6 @@ export type ButtonScreenFc = React.FC<
   NativeStackScreenProps<BottomStackParamList, ROUTES.BOTTOM_STACK>
 >;
 
-
+export type SplashScreenFc = React.FC<
+  NativeStackScreenProps<OnboardingStackParamList, ROUTES.SPLASH_SCREEN>
+>;

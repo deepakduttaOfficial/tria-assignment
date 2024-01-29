@@ -1,5 +1,5 @@
 import {View, Text, Image} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {LoginScreenFc} from '../../../navigation/stack-param-list';
 import Twitter from '../../../assets/png/twitter.png';
 import Linkedin from '../../../assets/png/linkedin.png';
@@ -17,34 +17,40 @@ import LinearGradientWrapper from '../../../components/linearGradient/LinearGrad
 import {styles} from './style';
 import GroupIcon from '../../../components/groupIcon';
 import ModalWrapper from '../../../components/modal/Modal';
-import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+import {
+  GoogleSignin,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
 import auth from '@react-native-firebase/auth';
+import CustomActionSheet from '../../../components/customActionSheet';
+import {ActionSheetRef} from 'react-native-actions-sheet';
 
-
+GoogleSignin.configure({
+  webClientId:
+    '638880497291-9r8hs6d7ggmmrk9i2au687o887h3nf0b.apps.googleusercontent.com',
+  offlineAccess: false,
+  scopes: ['profile', 'email'],
+});
 export const LogInScreen: LoginScreenFc = ({navigation}) => {
   const [modalVisible, setModalVisible] = useState(false);
-  const [loading, setLoading] = useState(false)
-
-  useEffect(() => {
-    GoogleSignin.configure({
-      webClientId: '1093238489649-o91ki0m7b7r4mqovmsk0m1enf7in5j95.apps.googleusercontent.com',
-      offlineAccess: false,
-    });
-    
-  }, []);
+  const [loading, setLoading] = useState(false);
 
   const signInWithGoogle = async () => {
     try {
-      setLoading(true)
-      await GoogleSignin.hasPlayServices();
-      const userInfo = await GoogleSignin.signIn();
-      const googleCredential = auth.GoogleAuthProvider.credential(userInfo.idToken);
-      const login = await auth().signInWithCredential(googleCredential);
-      console.log(login);
+      setLoading(true);
+      await GoogleSignin.hasPlayServices({showPlayServicesUpdateDialog: true});
+      const {idToken} = await GoogleSignin.signIn();
+      console.log(idToken, 'idToken');
       
+      // Create a Google credential with the token
+      const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+
+      // Sign-in the user with the credential
+      return auth().signInWithCredential(googleCredential);
+
     } catch (error) {
-      console.log(JSON.stringify(error), "error");
-      
+      console.log(JSON.stringify(error), 'error');
+
       // if (error.code === statusCodes.SIGN_IN_CANCELLED) {
       //   // User canceled the sign in
       // } else if (error.code === statusCodes.IN_PROGRESS) {
@@ -55,8 +61,13 @@ export const LogInScreen: LoginScreenFc = ({navigation}) => {
       //   // Some other error happened
       // }
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
+  };
+
+  const actionSheetRef = useRef<ActionSheetRef>(null);
+  const activeSheet = () => {
+    actionSheetRef.current?.show();
   };
   return (
     <View style={styles.container}>
@@ -95,8 +106,7 @@ export const LogInScreen: LoginScreenFc = ({navigation}) => {
             Icon={<Google />}
             iconPosition="left"
             style={styles.iconButton}
-            onPress={signInWithGoogle}
-            >
+            onPress={signInWithGoogle}>
             <Text style={styles.iconButtonText}>Continue with Google</Text>
           </Button>
         </LinearGradientWrapper>
@@ -115,10 +125,9 @@ export const LogInScreen: LoginScreenFc = ({navigation}) => {
             Icon={<MailIcon />}
             iconPosition="left"
             style={styles.iconButton}
-            onPress={()=> {
-              navigation.navigate('EmailLoginScreen')
-            }}
-            >
+            onPress={() => {
+              navigation.navigate('EmailLoginScreen');
+            }}>
             <Text style={styles.iconButtonText}>
               Continue with Email/ Phone
             </Text>
@@ -130,7 +139,7 @@ export const LogInScreen: LoginScreenFc = ({navigation}) => {
             Icon={<GroupIcon icons={[X, Discord, FaceBook]} />}
             iconPosition="left"
             style={styles.iconButton}
-            onPress={() => setModalVisible(true)}>
+            onPress={activeSheet}>
             <Text style={styles.iconButtonText}>Continue with Others</Text>
           </Button>
         </LinearGradientWrapper>
@@ -144,48 +153,50 @@ export const LogInScreen: LoginScreenFc = ({navigation}) => {
         </Button>
       </View>
 
-      <ModalWrapper
-        modalVisible={modalVisible}
-        setModalVisible={setModalVisible}>
-        <Text style={styles.modalTitle}>Continue with Others</Text>
-        <LinearGradientWrapper>
-          <Button
-            type="button-icon"
-            Icon={<Discord />}
-            iconPosition="left"
-            style={styles.iconButton}>
-            <Text style={styles.iconButtonText}>Continue with Discord</Text>
-          </Button>
-        </LinearGradientWrapper>
-        <LinearGradientWrapper>
-          <Button
-            type="button-icon"
-            Icon={<X />}
-            iconPosition="left"
-            style={styles.iconButton}>
-            <Text style={styles.iconButtonText}>Continue with X</Text>
-          </Button>
-        </LinearGradientWrapper>
-        <LinearGradientWrapper>
-          <Button
-            type="button-icon"
-            Icon={<FaceBook />}
-            iconPosition="left"
-            style={styles.iconButton}>
-            <Text style={styles.iconButtonText}>Continue with Facebook</Text>
-          </Button>
-        </LinearGradientWrapper>
+      <CustomActionSheet
+        actionSheetRef={actionSheetRef}
+        defaultOverlayOpacity={0.8}>
+        <View style={styles.popUpStyle}>
+          <Text style={styles.modalTitle}>Continue with Others</Text>
+          <LinearGradientWrapper>
+            <Button
+              type="button-icon"
+              Icon={<Discord />}
+              iconPosition="left"
+              style={styles.iconButton}>
+              <Text style={styles.iconButtonText}>Continue with Discord</Text>
+            </Button>
+          </LinearGradientWrapper>
+          <LinearGradientWrapper>
+            <Button
+              type="button-icon"
+              Icon={<X />}
+              iconPosition="left"
+              style={styles.iconButton}>
+              <Text style={styles.iconButtonText}>Continue with X</Text>
+            </Button>
+          </LinearGradientWrapper>
+          <LinearGradientWrapper>
+            <Button
+              type="button-icon"
+              Icon={<FaceBook />}
+              iconPosition="left"
+              style={styles.iconButton}>
+              <Text style={styles.iconButtonText}>Continue with Facebook</Text>
+            </Button>
+          </LinearGradientWrapper>
 
-        <LinearGradientWrapper>
-          <Button
-            type="button-icon"
-            Icon={<Google />}
-            iconPosition="left"
-            style={styles.iconButton}>
-            <Text style={styles.iconButtonText}>Continue with Google</Text>
-          </Button>
-        </LinearGradientWrapper>
-      </ModalWrapper>
+          <LinearGradientWrapper>
+            <Button
+              type="button-icon"
+              Icon={<Google />}
+              iconPosition="left"
+              style={styles.iconButton}>
+              <Text style={styles.iconButtonText}>Continue with Google</Text>
+            </Button>
+          </LinearGradientWrapper>
+        </View>
+      </CustomActionSheet>
     </View>
   );
 };

@@ -23,5 +23,10 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 20,
     textAlign: 'center',
+  },
+  popUpStyle: {
+    gap: 12,
+    paddingHorizontal: 10
   }
+
 });

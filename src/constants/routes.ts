@@ -14,4 +14,5 @@ export enum ROUTES {
   SEARCH_SCREEN = 'SearchScreen',
   DASHBOARD_SCREEN = 'DashboardScreen',
   HISTORY_SCREEN = 'HistoryScreen',
+  SPLASH_SCREEN = 'SplashScreen',
 };

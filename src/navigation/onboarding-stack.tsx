@@ -14,6 +14,7 @@ import {UserNameLoginScreen} from '../containers/onboarding-stack/username-log-s
 import {EmailLoginScreen} from '../containers/onboarding-stack/email-login-screen';
 import OtpScreen from '../containers/onboarding-stack/otp-screen';
 import { WalletScreen } from '../containers/onboarding-stack/wallet-screen';
+import { SplashScreen } from '../containers/onboarding-stack/splash-screen';
 
 const Stack = createNativeStackNavigator<OnboardingStackParamList>();
 type OnboardingStackProps = {};
@@ -22,6 +23,13 @@ export const OnboardingStack: React.FC<OnboardingStackProps> = ({}) => {
   const navigation = useNavigation();
   return (
     <Stack.Navigator>
+      <Stack.Screen
+        name={ROUTES.SPLASH_SCREEN}
+        component={SplashScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
       <Stack.Screen
         name={ROUTES.ONBOARDING_SCREEN}
         component={OnboardingScreen}

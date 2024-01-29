@@ -32,7 +32,7 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
       animated.setValue(0);
       Animated.timing(animated, {
         toValue: 1,
-        duration: 4000,
+        duration: 10000,
         useNativeDriver: true,
       }).start(({finished}) => {
         if (finished) {

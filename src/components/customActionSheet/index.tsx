@@ -1,10 +1,9 @@
-import {View, Text} from 'react-native';
-import React, {forwardRef} from 'react';
+import React from 'react';
 import ActionSheet, {
   ActionSheetProps,
   ActionSheetRef,
 } from 'react-native-actions-sheet';
-import { styles } from './style';
+import {styles} from './style';
 
 interface CustomActionSheetProps extends ActionSheetProps {
   children: React.ReactNode;
