@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyBhuSsES5yvSA0UZpTMATwXgv916wRYw40</string>
+	<key>BUNDLE_ID</key>
+	<string>org.reactjs.native.example.crypto</string>
+	<key>CLIENT_ID</key>
+	<string>1093238489649-lnc0rukdm0erg5f87bo3p3l36h7tj781.apps.googleusercontent.com</string>
+	<key>GCM_SENDER_ID</key>
+	<string>1093238489649</string>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:1093238489649:ios:511863e215543c46a80b10</string>
+	<key>IS_ADS_ENABLED</key>
+	<false/>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false/>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true/>
+	<key>IS_GCM_ENABLED</key>
+	<true/>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<false/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>PROJECT_ID</key>
+	<string>tria-82355</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.1093238489649-lnc0rukdm0erg5f87bo3p3l36h7tj781</string>
+	<key>STORAGE_BUCKET</key>
+	<string>tria-82355.appspot.com</string>
+</dict>
+</plist>

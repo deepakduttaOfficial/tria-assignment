@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "638880497291",
+    "project_id": "tria-85799",
+    "storage_bucket": "tria-85799.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:638880497291:android:cfb83a39a63b9f67821e8e",
+        "android_client_info": {
+          "package_name": "com.crypto"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "638880497291-9r8hs6d7ggmmrk9i2au687o887h3nf0b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCuCdywHESg5KtlUgn_e8TaWZV_cvHbH1c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "638880497291-9r8hs6d7ggmmrk9i2au687o887h3nf0b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
