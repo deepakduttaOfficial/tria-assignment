@@ -15,18 +15,27 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
   const navigation = useNavigation();
   const [isClick, setIsClick] = useState(false);
   const [spinAnimation, setSpinAnimation] = useState(false);
-  const startAnimation = () => {
+
+  const startAnimation = React.useCallback(() => {
     Animated.timing(animation, {
       toValue: isClick ? 0 : 1,
       duration: 600,
       useNativeDriver: true,
     }).start();
-  };
+  }, [animation, isClick]);
+
+  useEffect(() => {
+    // Start the initial animation after a short delay
+    const timer = setTimeout(() => {
+      setIsClick(true);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     startAnimation();
-    return () => {};
-  });
+  }, [startAnimation]);
 
   useEffect(() => {
     const startAnimate = () => {
@@ -41,22 +50,24 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
         }
       });
     };
-    setTimeout(async() => {
+
+    const timer = setTimeout(() => {
       setSpinAnimation(true);
       startAnimate();
     }, 550);
-  }, []);
+
+    return () => clearTimeout(timer);
+  }, [animated]);
 
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
-        <Text style={styles.title}>
+        {/* <Text style={styles.title}>
           Experience omni-presence
-        </Text>
+        </Text> */}
       </View>
 
-      <View
-        style={styles.animationContainer}>
+      <View style={styles.animationContainer}>
         <View style={{marginTop: 50}}>
           <Animated.Image
             source={SplashImage}
@@ -74,34 +85,35 @@ export const OnboardingScreen: OnboardingScreenFc = () => {
               },
             ]}
           />
-          {animationStyle(animation).map((item, index) => {
-            return (
-              <Animated.Image
-                key={index}
-                source={item.imageUri}
-                style={[
-                  styles.childImageStyle,
-                  {
-                    transform: generateRotationInterpolation(
-                      animated,
-                      item.rotationPoint || 0,
-                      item.scale,
-                    ),
-                  },
-                  item.animation,
-                ]}
-              />
-            );
-          })}
+          {spinAnimation &&
+            animationStyle(animation).map((item, index) => {
+              const rotationTransforms = generateRotationInterpolation(
+                animated,
+                item.rotationPoint || 0,
+                item.scale,
+              );
+              const itemTransforms = item.animation.transform || [];
+
+              return (
+                <Animated.Image
+                  key={index}
+                  source={item.imageUri}
+                  style={[
+                    styles.childImageStyle,
+                    {
+                      transform: [...rotationTransforms, ...itemTransforms],
+                    },
+                  ]}
+                />
+              );
+            })}
         </View>
       </View>
 
       <View>
         <View style={styles.logoContainerStyle}>
           <Image source={TriaImage} />
-          <Text style={styles.subText}>
-            One name, {'\n'} all things Web3
-          </Text>
+          <Text style={styles.subText}>One name, {'\n'} all things Web3</Text>
         </View>
         <Button
           style={{marginTop: 50}}

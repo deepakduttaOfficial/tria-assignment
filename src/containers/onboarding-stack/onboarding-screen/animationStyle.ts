@@ -35,14 +35,14 @@ export const animationStyle = (animation: any) => {
           {
             scale: animation.interpolate({
               inputRange: [0, 1],
-              outputRange: [0.7, 0.8],
+              outputRange: [0.8, 1.0],
             }),
           },
         ],
       },
       imageUri: Ethereum,
       rotationPoint: 0.05,
-      scale: [0.7, 0.8],
+      scale: [0.8, 1.0],
     },
     {
       animation: {
@@ -170,14 +170,14 @@ export const animationStyle = (animation: any) => {
           {
             scale: animation.interpolate({
               inputRange: [0, 1],
-              outputRange: [0.1, 0.5],
+              outputRange: [0.6, 0.9],
             }),
           },
         ],
       },
       imageUri: BTCStacks,
       rotationPoint: 0.75,
-      scale: [0.1, 0.5],
+      scale: [0.6, 0.9],
     },
     {
       animation: {
@@ -197,14 +197,14 @@ export const animationStyle = (animation: any) => {
           {
             scale: animation.interpolate({
               inputRange: [0, 1],
-              outputRange: [0.5, 0.8],
+              outputRange: [0.7, 1.0],
             }),
           },
         ],
       },
       imageUri: Optimism,
       rotationPoint: 0.9,
-      scale: [0.5, 0.8],
+      scale: [0.7, 1.0],
     },
   ];
   return animationStyle;
@@ -235,7 +235,7 @@ export const generateRotationInterpolation = (
   const translateX = generateInterpolation(Math.sin);
   const translateY = generateInterpolation((value: any) => -Math.cos(value));
   const scale = animated.interpolate({
-    inputRange: [0, 0],
+    inputRange: [0, 1],
     outputRange: itemScale || [0.5, 1],
   });
 
